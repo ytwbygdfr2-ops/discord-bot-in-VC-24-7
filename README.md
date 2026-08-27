@@ -1,6 +1,15 @@
 # Discord Bot in VC 24/7
 
+> **Note:** This bot is only used to stay in a Voice Channel 24/7. **THIS IS NOT A MUSIC BOT.** It sits in the channel to track and see how many hours you can accumulate in a Voice Channel.
+
 A lightweight Python-based Discord bot designed to stay connected to a designated Voice Channel 24/7, automatically reconnecting if disconnected or moved, while sending real-time status updates and user activity logs to a cross-server text channel.
+
+---
+
+## ⚠️ Important Security Notice
+
+Make sure to create a `.env` file in the root directory and include:
+`BOT_TOKEN=PLACE_DISCORD_TOKEN_HERE`
 
 ---
 
