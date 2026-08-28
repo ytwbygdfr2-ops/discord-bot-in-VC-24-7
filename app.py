@@ -17,10 +17,10 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 # ==================== CONFIGURATION ====================
 # Server A: The Voice Channel where the bot sits
-VOICE_CHANNEL_ID = 12345678910111213  
+VOICE_CHANNEL_ID = 123456789101112  
 
 # Server B: The Text Channel where status messages are sent
-NOTIFICATION_TEXT_CHANNEL_ID = 12345678910111213  
+NOTIFICATION_TEXT_CHANNEL_ID = 123456789101112  
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 # =======================================================
@@ -148,9 +148,15 @@ async def on_voice_state_update(member, before, after):
     # 2. OTHER USERS' VOICE STATE (Text Channel Notifications)
     # -------------------------------------------------------------
     if text_channel:
-        if before.channel and before.channel.id == VOICE_CHANNEL_ID and after.channel is None:
+        # User joined the main VC channel from being disconnected or from another VC
+        if (before.channel is None or before.channel.id != VOICE_CHANNEL_ID) and (after.channel and after.channel.id == VOICE_CHANNEL_ID):
+            await text_channel.send(f"**{member.display_name}** has joined the Voice Channel in **{vc_channel.guild.name}**.")
+
+        # User disconnected from the main VC channel
+        elif before.channel and before.channel.id == VOICE_CHANNEL_ID and after.channel is None:
             await text_channel.send(f"**{member.display_name}** has disconnected from the Voice Channel in **{vc_channel.guild.name}**.")
 
+        # User moved from the main VC to another VC channel
         elif before.channel and before.channel.id == VOICE_CHANNEL_ID and after.channel and after.channel.id != VOICE_CHANNEL_ID:
             await text_channel.send(f"**{member.display_name}** was moved to **{after.channel.name}** in **{vc_channel.guild.name}**.")
 
